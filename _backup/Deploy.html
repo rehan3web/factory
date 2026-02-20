@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Token Factory Dashboard</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Tailwind Config -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7311d4",
+                        "primary-hover": "#5e0db0",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#130b1a",
+                        "surface-dark": "#1e1226",
+                        "surface-light": "#ffffff",
+                        "border-dark": "#362348",
+                        "text-muted": "#ad92c9",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "sans": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #130b1a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #362348;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4d3267;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white antialiased overflow-hidden">
+    <div class="flex h-screen w-full overflow-hidden bg-background-light dark:bg-background-dark">
+        <!-- Sidebar -->
+        <aside
+            class="hidden md:flex w-72 flex-col border-r border-gray-200 dark:border-border-dark bg-white dark:bg-surface-dark transition-all duration-300">
+            <div class="flex h-full flex-col justify-between p-4">
+                <div class="flex flex-col gap-6">
+                    <!-- Brand -->
+                   <div class="flex items-center gap-4">
+            <div class="size-8 text-primary">
+                <svg class="w-full h-full" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z"
+                        fill="currentColor"></path>
+                </svg>
+            </div>
+            <h2 class="text-slate-900 dark:text-white text-xl font-bold leading-tight tracking-[-0.015em]">TokenForge
+            </h2>
+        </div>
+                    <!-- Navigation -->
+                    <nav class="flex flex-col gap-2">
+                        <div class="px-2 pb-2">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-text-muted/70">Menu</p>
+                        </div>
+                        <a class="group flex items-center gap-3 px-3 py-3 rounded-lg bg-primary/10 border border-primary/20 text-primary dark:text-white transition-all"
+                            href="#">
+                            <span class="material-symbols-outlined" style="font-size: 22px;">add_circle</span>
+                            <span class="font-medium">Create Token</span>
+                        </a>
+                        <a class="group flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5 text-gray-600 dark:text-text-muted transition-all"
+                            href="#">
+                            <span class="material-symbols-outlined" style="font-size: 22px;">list</span>
+                            <span class="font-medium group-hover:text-gray-900 dark:group-hover:text-white">Dashboard
+                            </span>
+                        </a>
+                        <a class="group flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5 text-gray-600 dark:text-text-muted transition-all"
+                            href="#">
+                            <span class="material-symbols-outlined" style="font-size: 22px;">description</span>
+                            <span
+                                class="font-medium group-hover:text-gray-900 dark:group-hover:text-white">My Tokens</span>
+                        </a>
+                    </nav>
+                </div>
+                <!-- Bottom Sidebar Actions -->
+                <div class="flex flex-col gap-3">
+                <div class="p-4 rounded-xl bg-surface-dark border border-border-dark">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Wallet</span>
+                        <span
+                            class="flex items-center gap-1 text-[10px] bg-green-500/20 text-green-400 px-2 py-0.5 rounded-full border border-green-500/30">
+                            <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span> Connected
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="h-8 w-8 rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 p-[2px]">
+                            <img alt="User Avatar" class="rounded-full bg-surface-dark h-full w-full"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAI2M73q8cbSvAORFoNH7a2vsctonO8dwZPPsfatPW5hDvGi9rk1jekrnUe67Lo-UNUQ_rvA-jKxNe5r5xY0__ElT8zBxv8L6d_PKiuAHFX-od5qojJGWQ1C3qRvdZmAGJS9hsNEIhRIn5jb9qKwZZqyXh4tH5IOsu2nL1uz0ZsWiKn3-v1PtK4JjIDMlwZms7uFS6JH8DiHOHRxydBs8XU9DWmZhO_VCkIusdMvQ-rQsZf4cWx45pKSyoWOKmBHiiSe_6t-vOrwCA" />
+                        </div>
+                        <div class="overflow-hidden">
+                            <p class="text-white text-sm font-bold truncate">0x71C...9A23</p>
+                            <p class="text-slate-500 text-xs truncate">Ethereum Mainnet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </aside>
+        <!-- Main Content Area -->
+        <main class="flex flex-1 flex-col h-full overflow-hidden relative">
+            <!-- Header -->
+            <header
+                class="h-18 flex items-center justify-between border-b border-gray-200 dark:border-border-dark bg-white dark:bg-background-dark/80 backdrop-blur-md px-6 py-4 sticky top-0 z-20">
+                <div class="flex items-center gap-4">
+                    <!-- Mobile Toggle -->
+                    <button class="md:hidden p-2 text-text-muted hover:text-white">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                    <div class="flex items-center gap-2 text-text-muted">
+                        <span class="material-symbols-outlined text-sm">home</span>
+                        <span class="text-sm">/</span>
+                        <span class="text-sm font-medium text-gray-900 dark:text-white">Deployer</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div
+                        class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-dark border border-border-dark">
+                        <div class="size-2 rounded-full bg-blue-500"></div>
+                        <span class="text-xs font-bold text-white">Ethereum</span>
+
+                    </div>
+                    <div class="h-8 w-[1px] bg-border-dark mx-1 hidden sm:block"></div>
+                    <button
+                        class="relative flex items-center gap-2 pl-3 pr-1 py-1 rounded-full bg-surface-dark border border-border-dark hover:border-primary/50 transition-colors group">
+                        <span class="text-sm font-bold text-white">0x71...39A2</span>
+                        <div
+                            class="size-8 rounded-full bg-gradient-to-br from-blue-400 to-primary flex items-center justify-center text-white text-xs font-bold shadow-lg">
+                            JK
+                        </div>
+                    </button>
+                </div>
+            </header>
+            <!-- Scrollable Content -->
+            <div class="flex-1 overflow-y-auto p-4 md:p-8 lg:p-12 relative">
+                <!-- Background decorative gradients -->
+                <div
+                    class="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-primary/5 to-transparent pointer-events-none">
+                </div>
+                <div class="relative max-w-5xl mx-auto flex flex-col gap-8 pb-20">
+                    <!-- Page Header -->
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                        <div class="flex flex-col gap-2">
+                            <h2 class="text-4xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-white">
+                                Initialize New Asset
+                            </h2>
+                            <p class="text-lg text-gray-600 dark:text-text-muted max-w-2xl">
+                                Deploy a standard ERC20 contract to the connected network. This process is irreversible
+                                once deployed.
+                            </p>
+                        </div>
+                       
+                    </div>
+                    <!-- Main Form Card -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-4">
+                        <!-- Form Section -->
+                        <div class="lg:col-span-2 flex flex-col gap-6">
+                            <div
+                                class="rounded-2xl border border-gray-200 dark:border-border-dark bg-white dark:bg-surface-dark p-6 md:p-8 shadow-xl shadow-black/20">
+                                <div
+                                    class="flex items-center justify-between mb-8 pb-6 border-b border-gray-100 dark:border-white/5">
+                                    <h3 class="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-primary">edit_document</span>
+                                        Token Details
+                                    </h3>
+                                    <span
+                                        class="px-2 py-1 rounded bg-primary/10 text-primary text-xs font-bold uppercase tracking-wide">ERC-20
+                                        Standard</span>
+                                </div>
+                                <form class="flex flex-col gap-6">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <label class="flex flex-col gap-2 group">
+                                            <span
+                                                class="text-sm font-semibold text-gray-700 dark:text-gray-300 group-focus-within:text-primary transition-colors">Token
+                                                Name</span>
+                                            <div class="relative">
+                                                <input
+                                                    class="w-full h-12 px-4 rounded-lg bg-gray-50 dark:bg-background-dark border border-gray-200 dark:border-border-dark focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-600"
+                                                    placeholder="e.g. Bitcoin" type="text" />
+                                                <div
+                                                    class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
+                                                    <span class="material-symbols-outlined"
+                                                        style="font-size: 20px;">badge</span>
+                                                </div>
+                                            </div>
+                                            <p class="text-xs text-gray-500 dark:text-gray-500">The full name of your
+                                                token.</p>
+                                        </label>
+                                        <label class="flex flex-col gap-2 group">
+                                            <span
+                                                class="text-sm font-semibold text-gray-700 dark:text-gray-300 group-focus-within:text-primary transition-colors">Token
+                                                Symbol</span>
+                                            <div class="relative">
+                                                <input
+                                                    class="w-full h-12 px-4 rounded-lg bg-gray-50 dark:bg-background-dark border border-gray-200 dark:border-border-dark focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-600 uppercase"
+                                                    maxlength="8" placeholder="e.g. BTC" type="text" />
+                                                <div
+                                                    class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
+                                                    <span class="material-symbols-outlined"
+                                                        style="font-size: 20px;">label</span>
+                                                </div>
+                                            </div>
+                                            <p class="text-xs text-gray-500 dark:text-gray-500">Usually 3-5 uppercase
+                                                characters.</p>
+                                        </label>
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <label class="flex flex-col gap-2 group">
+                                            <span
+                                                class="text-sm font-semibold text-gray-700 dark:text-gray-300 group-focus-within:text-primary transition-colors">Initial
+                                                Supply</span>
+                                            <div class="relative">
+                                                <input
+                                                    class="w-full h-12 pl-4 pr-12 rounded-lg bg-gray-50 dark:bg-background-dark border border-gray-200 dark:border-border-dark focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-600"
+                                                    placeholder="1000000" type="number" />
+                                                <div
+                                                    class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-xs font-bold uppercase bg-gray-200 dark:bg-border-dark px-2 py-1 rounded">
+                                                    QTY
+                                                </div>
+                                            </div>
+                                            <p class="text-xs text-gray-500 dark:text-gray-500">Total tokens to mint to
+                                                your wallet.</p>
+                                        </label>
+                                        <label class="flex flex-col gap-2 opacity-60 cursor-not-allowed">
+                                            <span
+                                                class="text-sm font-semibold text-gray-700 dark:text-gray-300">Decimals</span>
+                                            <div class="relative">
+                                                <input
+                                                    class="w-full h-12 px-4 rounded-lg bg-gray-100 dark:bg-black/20 border border-gray-200 dark:border-border-dark text-gray-500 dark:text-gray-500 cursor-not-allowed font-medium"
+                                                    disabled="" type="text" value="18" />
+                                                <div
+                                                    class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
+                                                    <span class="material-symbols-outlined"
+                                                        style="font-size: 20px;">lock</span>
+                                                </div>
+                                            </div>
+                                            <p class="text-xs text-gray-500 dark:text-gray-500">Standard for ERC20 is
+                                                18.</p>
+                                        </label>
+                                    </div>
+                                    <!-- Checkboxes / Options -->
+                                    
+                                    <div
+                                        class="pt-4 mt-2 border-t border-gray-100 dark:border-white/5 flex items-center justify-between">
+                                        <div class="text-xs text-text-muted">
+                                            <span class="block">Est. Network Fee</span>
+                                            <span class="font-bold text-gray-900 dark:text-white text-sm">~0.004
+                                                ETH</span>
+                                        </div>
+                                        <button
+                                            class="group relative inline-flex items-center justify-center px-8 py-3 font-bold text-white transition-all duration-200 bg-primary rounded-lg hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary dark:focus:ring-offset-surface-dark shadow-[0_0_20px_rgba(115,17,212,0.4)] hover:shadow-[0_0_30px_rgba(115,17,212,0.6)]"
+                                            type="button">
+                                            <span
+                                                class="absolute inset-0 w-full h-full -mt-1 rounded-lg opacity-30 bg-gradient-to-b from-transparent via-transparent to-black"></span>
+                                            <span class="relative flex items-center gap-2">
+                                                Deploy Contract
+                                                <span
+                                                    class="material-symbols-outlined group-hover:translate-x-1 transition-transform"
+                                                    style="font-size: 20px;">rocket_launch</span>
+                                            </span>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                       
+                    </div>
+                </div>
+            </div>
+            <!-- Toast Notification (Fixed) -->
+            <div class="absolute bottom-6 right-6 z-50 animate-bounce">
+                <!-- Just a static placeholder to simulate a toast that might appear -->
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

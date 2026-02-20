@@ -1,0 +1,149 @@
+/* Code Editor Theming */
+
+/* Base container styles */
+.code-editor-wrapper {
+  font-family: 'Fira Code', 'Fira Mono', monospace !important;
+}
+
+/* --- LIGHT THEME (VS Code / Explorer style) --- */
+/* Default tokens (Light Mode) */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: #008000; /* Green comments */
+  font-style: italic;
+}
+
+.token.punctuation {
+  color: #333;
+}
+
+.token.namespace {
+  opacity: .7;
+}
+
+.token.property,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol,
+.token.deleted {
+  color: #098658; /* Teal numbers/bools */
+}
+
+.token.tag,
+.token.selector,
+.token.attr-name,
+.token.char,
+.token.builtin,
+.token.inserted {
+  color: #800000; /* Dark red tags */
+}
+
+.token.string {
+  color: #a31515; /* VS Code Light string color */
+}
+
+.token.operator,
+.token.entity,
+.token.url {
+  color: #3b3b3b;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+  color: #0000ff; /* Blue keywords */
+  font-weight: bold;
+}
+
+.token.function {
+  color: #795e26; /* Brownish functions */
+}
+
+.token.class-name {
+  color: #267f99; /* Teal classes */
+  font-weight: bold;
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+  color: #ee9900;
+}
+
+/* --- DARK THEME (Prism Tomorrow / VS Code Dark style) --- */
+.dark .token.comment,
+.dark .token.prolog,
+.dark .token.doctype,
+.dark .token.cdata {
+  color: #6a9955; /* Classic dark green comments */
+}
+
+.dark .token.punctuation {
+  color: #d4d4d4;
+}
+
+.dark .token.property,
+.dark .token.boolean,
+.dark .token.number,
+.dark .token.constant,
+.dark .token.symbol,
+.dark .token.deleted {
+  color: #b5cea8; /* Light green numbers */
+}
+
+.dark .token.tag,
+.dark .token.selector,
+.dark .token.attr-name,
+.dark .token.char,
+.dark .token.builtin,
+.dark .token.inserted {
+  color: #569cd6; /* Blue secondary keywords */
+}
+
+.dark .token.string {
+  color: #ce9178; /* Orange strings */
+}
+
+.dark .token.operator,
+.dark .token.entity,
+.dark .token.url {
+  color: #d4d4d4;
+}
+
+.dark .token.atrule,
+.dark .token.attr-value,
+.dark .token.keyword {
+  color: #c586c0; /* Purple keywords */
+  font-weight: bold;
+}
+
+.dark .token.function {
+  color: #dcdcaa; /* Yellowish functions */
+}
+
+.dark .token.class-name {
+  color: #4ec9b0; /* Teal classes */
+  font-weight: bold;
+}
+
+.dark .token.regex,
+.dark .token.important,
+.dark .token.variable {
+  color: #d16969;
+}
+
+/* Selection and Caret */
+::selection {
+  background: rgba(0, 120, 215, 0.2);
+}
+
+.dark ::selection {
+  background: rgba(38, 79, 120, 0.4);
+}
+
+textarea {
+  caret-color: currentColor;
+}

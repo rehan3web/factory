@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Token Feature Selection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7311d4",
+                        "primary-hover": "#5e0eb0",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191022",
+                        "surface-dark": "#231530",
+                        "surface-light": "#ffffff",
+                        "border-dark": "#362348",
+                        "border-light": "#e5e7eb",
+                        "text-secondary-dark": "#ad92c9",
+                        "text-secondary-light": "#6b7280",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body
+    class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex flex-col overflow-x-hidden transition-colors duration-200">
+    <!-- Header -->
+    <header
+        class="flex items-center justify-between whitespace-nowrap border-b border-solid border-border-light dark:border-border-dark px-6 lg:px-10 py-4 bg-surface-light dark:bg-background-dark z-10 sticky top-0">
+        <div class="flex items-center gap-4">
+            <div class="size-8 text-primary">
+                <svg class="w-full h-full" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z"
+                        fill="currentColor"></path>
+                </svg>
+            </div>
+            <h2 class="text-slate-900 dark:text-white text-xl font-bold leading-tight tracking-[-0.015em]">TokenForge
+            </h2>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <button
+                class="flex items-center gap-2 px-3 py-2 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors">
+                <span class="material-symbols-outlined text-[20px]">notifications</span>
+            </button>
+            <button
+                class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 bg-primary hover:bg-primary-hover text-white text-sm font-bold leading-normal tracking-[0.015em] transition-all shadow-lg shadow-primary/20">
+                <span class="truncate">Connect Wallet</span>
+            </button>
+        </div>
+    </header>
+    
+    <main class="flex-grow flex flex-col items-center justify-start pt-10 pb-20 px-4 sm:px-6">
+        <!-- Main Container -->
+        <div class="w-full max-w-[640px] flex flex-col gap-8">
+            <!-- Progress Stepper -->
+            <div class="flex flex-col gap-3">
+                <div class="flex justify-between items-end">
+                    <div class="flex flex-col gap-1">
+                        <span class="text-primary text-sm font-bold tracking-wider uppercase">Step 2 of 4</span>
+                        <h1 class="text-slate-900 dark:text-white text-3xl font-bold tracking-tight">Select Token
+                            Features</h1>
+                    </div>
+                    <span
+                        class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium hidden sm:block">Feature
+                        Selection</span>
+                </div>
+                <!-- Progress Bar -->
+                <div class="h-1.5 w-full bg-slate-200 dark:bg-surface-dark rounded-full overflow-hidden">
+                    <div class="h-full bg-primary rounded-full" style="width: 50%"></div>
+                </div>
+                <p class="text-text-secondary-light dark:text-text-secondary-dark text-base mt-2">
+                    Enable advanced capabilities for your smart contract. These features define how your token behaves
+                    and interacts on the blockchain.
+                </p>
+            </div>
+            <!-- Features List -->
+            <div class="flex flex-col gap-4 mt-4">
+                <!-- Feature: Burnable -->
+                <div
+                    class="group relative flex items-center justify-between p-5 rounded-xl border border-slate-200 dark:border-border-dark bg-surface-light dark:bg-surface-dark/50 hover:border-primary/50 dark:hover:border-primary/50 transition-all duration-300 shadow-sm">
+                    <div class="flex gap-4 items-start">
+                        <div class="mt-1 p-2 rounded-lg bg-red-100 dark:bg-red-500/10 text-red-600 dark:text-red-400">
+                            <span class="material-symbols-outlined">local_fire_department</span>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <div class="flex items-center gap-2">
+                                <h3 class="text-slate-900 dark:text-white text-lg font-bold">Burnable</h3>
+                                <div class="group/tooltip relative">
+                                    <span
+                                        class="material-symbols-outlined text-[18px] text-text-secondary-light dark:text-text-secondary-dark cursor-help opacity-60 hover:opacity-100">info</span>
+                                    <div
+                                        class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 p-2 bg-slate-800 text-white text-xs rounded opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all z-20 text-center">
+                                        Tokens can be removed from circulation permanently.
+                                    </div>
+                                </div>
+                            </div>
+                            <p
+                                class="text-text-secondary-light dark:text-text-secondary-dark text-sm leading-relaxed max-w-[320px] sm:max-w-md">
+                                Allow token holders to destroy their own tokens, permanently reducing the total supply.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="shrink-0 ml-4">
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input checked="" class="sr-only peer" type="checkbox" value="" />
+                            <div
+                                class="w-12 h-7 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-primary shadow-inner">
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <!-- Feature: Mintable -->
+                <div
+                    class="group relative flex items-center justify-between p-5 rounded-xl border border-slate-200 dark:border-border-dark bg-surface-light dark:bg-surface-dark/50 hover:border-primary/50 dark:hover:border-primary/50 transition-all duration-300 shadow-sm">
+                    <div class="flex gap-4 items-start">
+                        <div
+                            class="mt-1 p-2 rounded-lg bg-green-100 dark:bg-green-500/10 text-green-600 dark:text-green-400">
+                            <span class="material-symbols-outlined">add_circle</span>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <div class="flex items-center gap-2">
+                                <h3 class="text-slate-900 dark:text-white text-lg font-bold">Mintable</h3>
+                            </div>
+                            <p
+                                class="text-text-secondary-light dark:text-text-secondary-dark text-sm leading-relaxed max-w-[320px] sm:max-w-md">
+                                Enable the creation of new tokens after the initial deployment. Useful for rewards or
+                                staking.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="shrink-0 ml-4">
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input class="sr-only peer" type="checkbox" value="" />
+                            <div
+                                class="w-12 h-7 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-primary shadow-inner">
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <!-- Feature: Ownable -->
+                <div
+                    class="group relative flex items-center justify-between p-5 rounded-xl border border-slate-200 dark:border-border-dark bg-surface-light dark:bg-surface-dark/50 hover:border-primary/50 dark:hover:border-primary/50 transition-all duration-300 shadow-sm">
+                    <div class="flex gap-4 items-start">
+                        <div
+                            class="mt-1 p-2 rounded-lg bg-blue-100 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400">
+                            <span class="material-symbols-outlined">admin_panel_settings</span>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <div class="flex items-center gap-2">
+                                <h3 class="text-slate-900 dark:text-white text-lg font-bold">Ownable</h3>
+                            </div>
+                            <p
+                                class="text-text-secondary-light dark:text-text-secondary-dark text-sm leading-relaxed max-w-[320px] sm:max-w-md">
+                                Allows the contract ownership to be transferred to another wallet or renounced entirely.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="shrink-0 ml-4">
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input checked="" class="sr-only peer" type="checkbox" value="" />
+                            <div
+                                class="w-12 h-7 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-primary shadow-inner">
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <!-- Feature: Pausable (Extra for completeness) -->
+                <div
+                    class="group relative flex items-center justify-between p-5 rounded-xl border border-slate-200 dark:border-border-dark bg-surface-light dark:bg-surface-dark/50 hover:border-primary/50 dark:hover:border-primary/50 transition-all duration-300 shadow-sm opacity-60">
+                    <div class="absolute inset-0 bg-slate-100/50 dark:bg-black/20 z-10 cursor-not-allowed rounded-xl"
+                        title="Available in Pro Plan"></div>
+                    <div class="flex gap-4 items-start">
+                        <div
+                            class="mt-1 p-2 rounded-lg bg-amber-100 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400">
+                            <span class="material-symbols-outlined">pause_circle</span>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <div class="flex items-center gap-2">
+                                <h3 class="text-slate-900 dark:text-white text-lg font-bold">Pausable</h3>
+                                <span
+                                    class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Pro</span>
+                            </div>
+                            <p
+                                class="text-text-secondary-light dark:text-text-secondary-dark text-sm leading-relaxed max-w-[320px] sm:max-w-md">
+                                Emergency stop mechanism that can pause all token transfers.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="shrink-0 ml-4 z-0">
+                        <label class="relative inline-flex items-center">
+                            <div class="w-12 h-7 bg-slate-200 dark:bg-slate-700 rounded-full shadow-inner"></div>
+                            <div
+                                class="absolute left-[2px] top-[2px] bg-white border-gray-300 border rounded-full h-6 w-6">
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer Actions -->
+            <div class="flex items-center justify-between mt-8 pt-6 border-t border-slate-200 dark:border-border-dark">
+                <button
+                    class="px-6 py-2.5 rounded-lg text-slate-600 dark:text-text-secondary-dark font-medium text-sm hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                    Back
+                </button>
+                <button
+                    class="flex items-center justify-center gap-2 px-8 py-3 bg-primary hover:bg-primary-hover text-white rounded-lg font-bold text-base transition-all shadow-lg shadow-primary/25 hover:shadow-primary/40 transform hover:-translate-y-0.5">
+                    Continue to Configuration
+                    <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+                </button>
+            </div>
+            <!-- Hint Section -->
+            <div class="mt-4 flex gap-3 p-4 bg-primary/5 border border-primary/10 rounded-lg">
+                <span class="material-symbols-outlined text-primary shrink-0">tips_and_updates</span>
+                <p class="text-sm text-slate-600 dark:text-text-secondary-dark">
+                    <span class="font-bold text-slate-900 dark:text-white">Pro Tip:</span>
+                    Features are immutable once deployed. Ensure your selections align with your project's long-term
+                    tokenomics.
+                </p>
+            </div>
+        </div>
+    </main>
+    <!-- Footer decoration (Background Glow) -->
+    <div class="fixed bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent">
+    </div>
+    <div
+        class="fixed -bottom-[100px] left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-primary/20 blur-[100px] rounded-full pointer-events-none z-0">
+    </div>
+</body>
+
+</html>
